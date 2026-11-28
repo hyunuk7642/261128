@@ -1,7 +1,8 @@
 /*
  * base.css — 모든 페이지가 함께 쓰는 기본 스타일
  * 원칙: 흰 바탕, 얇은 선, 장식 없이 단순하게.
- * 색은 네 가지만 씁니다. 구역마다 한 가지 색을 정해 테두리·표시에만 쓰고,
+ * 색은 네 가지만 씁니다. 색은 '칠한 칸'(마우스 올림, 지금 보는 목차, 파일 칸 표시, STEP 꼬리표)에만 쓰고,
+ * 테두리·띠·카드 위나 왼쪽의 색 선은 쓰지 않습니다(.claude/skills/site-design/SKILL.md).
  * 색을 칠한 칸 위의 글자는 늘 검정(--ink)으로 둡니다(네 색 모두 검정 글자와 대비가 충분함).
  */
 :root {
@@ -41,13 +42,6 @@ html, body {
 a { color: inherit; }
 strong { font-weight: 700; }
 code { font-family: inherit; background: var(--tint); padding: 1px 5px; border: 1px solid var(--line); font-size: 0.92em; }
-
-/* 페이지 맨 위 네 색 띠 */
-.stripe { display: grid; grid-template-columns: repeat(4, 1fr); height: 6px; }
-.stripe i:nth-child(1) { background: var(--red); }
-.stripe i:nth-child(2) { background: var(--green); }
-.stripe i:nth-child(3) { background: var(--blue); }
-.stripe i:nth-child(4) { background: var(--yellow); }
 
 /* 복사 버튼 */
 .copy-btn {
