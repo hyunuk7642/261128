@@ -6,12 +6,13 @@
  *       Microsoft Learn — Agent Builder 지식 원본·라이선스 안내
  *
  * 카드 필드는 data/practice.js와 같고, 아래가 더 있습니다.
+ *   (색 필드는 없습니다. 색은 상자를 클릭할 때 js/pick.js가 무작위로 칠합니다.)
  *   step : 'STEP 1' 같은 꼬리표     todo : 할 일 → 결과 한 줄     how : 따라 하기 순서
  */
 window.AGENT = [
   /* ───────── 오른쪽 고정 칸 ───────── */
   {
-    part: '알아 둘 점', place: 'aside', color: 'yellow',
+    part: '알아 둘 점', place: 'aside',
     title: 'A3 학교 계정에서 되는 것',
     goal: 'A3에는 Microsoft Copilot Chat이 들어 있습니다. 에이전트는 무엇을 근거로 삼느냐에 따라 달라집니다.',
     checks: [
@@ -22,7 +23,7 @@ window.AGENT = [
     ]
   },
   {
-    part: '알아 둘 점', place: 'aside', color: 'green',
+    part: '알아 둘 점', place: 'aside',
     title: '구성 칸 한눈에',
     goal: 'Agent Builder 오른쪽 [구성] 탭의 칸입니다.',
     checks: [
@@ -35,7 +36,7 @@ window.AGENT = [
     ]
   },
   {
-    part: '알아 둘 점', place: 'aside', color: 'red',
+    part: '알아 둘 점', place: 'aside',
     title: '파일 3개 규칙과 에이전트',
     goal: '에이전트를 쓰면 파일 칸을 아낄 수 있습니다.',
     checks: [
@@ -47,7 +48,7 @@ window.AGENT = [
 
   /* ───────── PART 1 프롬프트 준비 ───────── */
   {
-    part: 'PART 1. 프롬프트 준비', color: 'green', step: 'STEP 1',
+    part: 'PART 1. 프롬프트 준비', step: 'STEP 1',
     title: 'Microsoft Copilot 접속·로그인',
     todo: '할 일: 학교 계정 로그인 → 결과: Copilot 첫 화면(왼쪽에 [새 채팅]·[에이전트])',
     how: [
@@ -58,7 +59,7 @@ window.AGENT = [
     ]
   },
   {
-    part: 'PART 1. 프롬프트 준비', color: 'green', step: 'STEP 2',
+    part: 'PART 1. 프롬프트 준비', step: 'STEP 2',
     title: '에이전트 스토어에서 Prompt Coach 추가',
     todo: '할 일: [에이전트] → "promp" 검색 → [추가] → 결과: Prompt Coach 대화 화면',
     how: [
@@ -69,7 +70,7 @@ window.AGENT = [
     ]
   },
   {
-    part: 'PART 1. 프롬프트 준비', color: 'green', step: 'STEP 3',
+    part: 'PART 1. 프롬프트 준비', step: 'STEP 3',
     title: 'Prompt Coach로 에이전트용 프롬프트 만들기',
     todo: '할 일: 만들고 싶은 에이전트를 말하듯 적기 → 한 번 더 다듬기 → 결과: 복사할 긴 프롬프트',
     how: [
@@ -83,7 +84,7 @@ window.AGENT = [
 
   /* ───────── PART 2 Agent Builder로 만들고 고치기 ───────── */
   {
-    part: 'PART 2. Agent Builder로 만들고 고치기', color: 'green', step: 'STEP 4',
+    part: 'PART 2. Agent Builder로 만들고 고치기', step: 'STEP 4',
     title: 'Agent Builder로 새 에이전트 만들기',
     todo: '할 일: [에이전트] → [새 에이전트] → 입력창에 붙여 넣기 → [만들기] → 결과: 「소크라테스 학습 코치」',
     how: [
@@ -97,7 +98,7 @@ window.AGENT = [
     warn: '<b>[건너뛰기]로 구성 탭에 바로 붙여 넣지 마세요.</b> 줄바꿈·제목이 사라지고 기호가 섞인 한 덩어리가 됩니다. 긴 프롬프트는 Agent Builder 대화창에 붙여 넣어 정리하게 합니다.'
   },
   {
-    part: 'PART 2. Agent Builder로 만들고 고치기', color: 'green', step: 'STEP 5',
+    part: 'PART 2. Agent Builder로 만들고 고치기', step: 'STEP 5',
     title: '1차 테스트 — 교과서 PDF로 대화해 보기',
     todo: '할 일: 교과서 PDF를 끌어다 놓고 학생처럼 묻기 → 결과: 교과서 근거 + 되묻는 질문',
     how: [
@@ -109,7 +110,7 @@ window.AGENT = [
     prompts: [{ id: 'builder_test', attach: ['교과서 단원.pdf'] }]
   },
   {
-    part: 'PART 2. Agent Builder로 만들고 고치기', color: 'green', step: 'STEP 6',
+    part: 'PART 2. Agent Builder로 만들고 고치기', step: 'STEP 6',
     title: '에이전트 편집 — 안내에 Word 보고서 규칙 넣기',
     todo: '할 일: [에이전트] → ⋯ → [편집] → 안내 끝에 규칙 붙여 넣기 → 결과: Word로 보고서를 만드는 에이전트',
     how: [
@@ -123,7 +124,7 @@ window.AGENT = [
 
   /* ───────── PART 3 OneDrive 연결 ───────── */
   {
-    part: 'PART 3. OneDrive로 제출받고 피드백하기', color: 'blue', step: 'STEP 7',
+    part: 'PART 3. OneDrive로 제출받고 피드백하기', step: 'STEP 7',
     title: 'OneDrive에 제출 폴더와 "파일 요청" 링크 만들기',
     todo: '할 일: 폴더 만들기 → [파일 요청] → 안내 문구 → [링크 복사] → 결과: 학생 제출 링크',
     how: [
@@ -140,7 +141,7 @@ window.AGENT = [
     ]
   },
   {
-    part: 'PART 3. OneDrive로 제출받고 피드백하기', color: 'blue', step: 'STEP 8',
+    part: 'PART 3. OneDrive로 제출받고 피드백하기', step: 'STEP 8',
     title: '안내에 제출 링크 넣고 [업데이트]',
     todo: '할 일: 안내의 "제출링크:" 뒤에 붙여 넣기 → [업데이트] → 결과: 링크를 주는 에이전트',
     how: [
@@ -150,7 +151,7 @@ window.AGENT = [
     ]
   },
   {
-    part: 'PART 3. OneDrive로 제출받고 피드백하기', color: 'blue', step: 'STEP 9',
+    part: 'PART 3. OneDrive로 제출받고 피드백하기', step: 'STEP 9',
     title: '2차 테스트 — Word 보고서와 제출 링크 확인',
     todo: '할 일: 새 채팅에서 다시 대화 → "보고서로 정리해줘" → 결과: .docx 카드 + 제출 링크',
     how: [
@@ -161,7 +162,7 @@ window.AGENT = [
     ]
   },
   {
-    part: 'PART 3. OneDrive로 제출받고 피드백하기', color: 'blue', step: 'STEP 10',
+    part: 'PART 3. OneDrive로 제출받고 피드백하기', step: 'STEP 10',
     title: '학생 입장 — 제출 링크로 보고서 올리기',
     todo: '할 일: 다른 브라우저 창(시크릿 창)에서 링크 열기 → 파일 선택 → [업로드] → 결과: 교사 폴더에 파일 도착',
     how: [
@@ -171,7 +172,7 @@ window.AGENT = [
     ]
   },
   {
-    part: 'PART 3. OneDrive로 제출받고 피드백하기', color: 'blue', step: 'STEP 11',
+    part: 'PART 3. OneDrive로 제출받고 피드백하기', step: 'STEP 11',
     title: '교사 입장 — / 로 3명씩 불러와 피드백',
     todo: '할 일: 새 채팅 → / 로 제출 파일 3개 붙이기 → 요청 → 결과: 학생별 이해 수준·피드백 표',
     how: [
@@ -187,7 +188,7 @@ window.AGENT = [
     checks: ['학생에게 보내기 전에 교사가 꼭 읽고 고치기', '근거로 인용한 문장이 보고서에 실제로 있는지']
   },
   {
-    part: 'PART 3. OneDrive로 제출받고 피드백하기', color: 'blue', step: 'STEP 12',
+    part: 'PART 3. OneDrive로 제출받고 피드백하기', step: 'STEP 12',
     title: '에이전트 공유하기',
     todo: '할 일: ⋯ → [에이전트 공유] → 대상 고르기 → [채팅 링크 복사] → 결과: 학생·동료가 쓰는 링크',
     how: [
@@ -204,7 +205,7 @@ window.AGENT = [
 
   /* ───────── PART 4 더 해 보기 ───────── */
   {
-    part: 'PART 4. 더 해 보기', color: 'blue',
+    part: 'PART 4. 더 해 보기',
     title: '여러 학생 세특 — 3명씩 끊어서',
     goal: 'senGPT에서 8명을 한 번에 시켰더니 사용량이 먼저 찼습니다(Notion 신진). Copilot에서는 파일 3개 제한에 맞춰 처음부터 3명씩 나눕니다.',
     how: [
@@ -215,7 +216,7 @@ window.AGENT = [
     prompts: [{ id: 'record_batch', attach: ['/학번_이름1', '/학번_이름2', '/학번_이름3'] }]
   },
   {
-    part: 'PART 4. 더 해 보기', color: 'blue',
+    part: 'PART 4. 더 해 보기',
     title: '(확장) 제출 폴더를 에이전트 "지식"에 넣기',
     goal: '학교가 종량제를 켰거나 Copilot 라이선스가 있으면, 제출 폴더를 지식으로 넣어 / 없이 묻게 할 수 있습니다. senGPT의 「나의 비서_OneDrive」와 같은 방식입니다.',
     how: [
@@ -230,35 +231,35 @@ window.AGENT = [
 
   /* ───────── PART 5 안내 견본 ───────── */
   {
-    part: 'PART 5. 바로 쓰는 안내(Instructions) 견본', color: 'yellow',
+    part: 'PART 5. 바로 쓰는 안내(Instructions) 견본',
     title: '① 소크라테스 학습 코치 (학생용)',
     goal: 'PART 1~3에서 만든 에이전트의 완성본입니다. [새 에이전트] → Agent Builder 입력창에 그대로 붙여 넣고, 제출링크만 바꿉니다.',
     prompts: ['agent_socratic'],
     checks: ['지식: 비워 두기(학생이 교과서 PDF 첨부)', '추천 프롬프트: 개념 함께 이해하기 / 내 설명 점검하기 / 문제 원리 탐구하기 / 학습 보고서 만들기']
   },
   {
-    part: 'PART 5. 바로 쓰는 안내(Instructions) 견본', color: 'yellow',
+    part: 'PART 5. 바로 쓰는 안내(Instructions) 견본',
     title: '② 제출물 피드백 비서 (교사용)',
     goal: '루브릭을 안내에 넣어 두어, 학생 파일 3개를 한 번에 볼 수 있게 합니다.',
     prompts: ['agent_feedback'],
     checks: ['[요소]·[기준]을 내 수행평가 루브릭으로 바꾸기', '공유하지 않고 나만 쓰기']
   },
   {
-    part: 'PART 5. 바로 쓰는 안내(Instructions) 견본', color: 'yellow',
+    part: 'PART 5. 바로 쓰는 안내(Instructions) 견본',
     title: '③ 세특 초안 비서',
     goal: '역할·입력·출력·금지 4요소로 쓴 지침입니다. 기재요령 요약의 핵심 몇 줄을 안내에 덧붙이면 더 좋습니다.',
     prompts: ['agent_record'],
     files: [{ label: '생기부 기재요령 요약.md', href: 'materials/teacher-record-guidelines.md', download: '생기부 기재요령 요약.md' }]
   },
   {
-    part: 'PART 5. 바로 쓰는 안내(Instructions) 견본', color: 'yellow',
-    title: '④ 지침 도우미 (행정실·교사)',
-    goal: '공개 지침에 근거해서만 답하게 합니다. 교육청 공개 지침 웹페이지 주소를 지식에 넣으면 A3에서도 바로 됩니다.',
-    prompts: ['agent_rules', { id: 'agent_rules_test', attach: ['(지식에 없으면) 지침 PDF'] }],
-    checks: ['지식: 공개 웹사이트 주소 최대 4개', '근거 문서 이름·항목이 실제 원문과 맞는지 대조']
+    part: 'PART 5. 바로 쓰는 안내(Instructions) 견본',
+    title: '④ 평가 규정 도우미',
+    goal: '학업성적관리 지침·규정에 근거해서만 답하게 합니다. 교육청 공개 지침 웹페이지 주소를 지식에 넣으면 A3에서도 바로 됩니다.',
+    prompts: ['agent_rules', { id: 'agent_rules_test', attach: ['(지식에 없으면) 우리 학교 학업성적관리규정.pdf'] }],
+    checks: ['지식: 공개 웹사이트 주소 최대 4개', '근거 조항이 실제 원문과 맞는지 대조']
   },
   {
-    part: 'PART 5. 바로 쓰는 안내(Instructions) 견본', color: 'yellow',
+    part: 'PART 5. 바로 쓰는 안내(Instructions) 견본',
     title: '⑤ 가정통신문 비서',
     goal: '행사 이름만 말하면 필요한 항목을 하나씩 물어 가정통신문 Word 파일까지 만듭니다. 파일이 필요 없는 에이전트입니다.',
     prompts: ['agent_letter']

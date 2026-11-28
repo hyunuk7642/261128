@@ -1,5 +1,6 @@
 /*
  * pages.css — 시작 페이지, 실습 안내, Agent Builder 안내, 바이트 계산기가 함께 쓰는 스타일
+ * 평소에는 흑백만. 상자를 클릭하면 .is-picked(css/base.css)로 무작위 색이 칠해집니다.
  */
 .page { max-width: 960px; margin: 0 auto; padding: 48px 24px 96px; }
 
@@ -13,9 +14,10 @@
 .hero h1 { font-size: 40px; }
 .hub { display: grid; gap: 12px; margin-top: 8px; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
 .hub a { display: block; text-decoration: none; border: 2px solid var(--line-strong); padding: 18px 20px; }
-.hub a:hover, .hub a:focus-visible { background: var(--c); }
+.hub a:hover, .hub a:focus-visible { background: var(--ink); color: var(--paper); }
 .hub .num { font-size: 13px; font-weight: 700; color: var(--ink-2); }
-.hub a:hover .num { color: var(--ink); }
+.hub a:hover .num, .hub a:focus-visible .num { color: inherit; opacity: 0.8; }
+.hub a.is-picked .num { color: var(--ink); opacity: 1; }
 .hub strong { display: block; font-size: 20px; margin: 2px 0 4px; }
 .hub span { font-size: 15px; line-height: 1.55; }
 
@@ -37,7 +39,7 @@
 /* 파일 3개 표시: 칸 세 개 중 쓴 만큼 칠합니다 */
 .meter { display: inline-flex; gap: 3px; vertical-align: middle; }
 .meter i { width: 12px; height: 12px; border: 1.5px solid var(--ink); }
-.meter i.on { background: var(--c); border-color: var(--ink); }
+.meter i.on { background: var(--ink); }
 
 .page-foot { margin-top: 40px; font-size: 13px; color: var(--ink-3); border-top: 1px solid var(--line); padding-top: 12px; line-height: 1.7; }
 
@@ -61,7 +63,7 @@
 #toc { display: flex; flex-direction: column; margin-bottom: 24px; }
 #toc a { text-decoration: none; font-size: 14px; border-left: 3px solid var(--line); padding: 8px 10px; line-height: 1.4; }
 #toc a:hover { background: var(--tint); }
-#toc a.active { background: var(--c); border-left-color: var(--ink); font-weight: 700; }
+#toc a.active { background: var(--ink); color: var(--paper); border-left-color: var(--ink); font-weight: 700; }
 .quick { display: flex; flex-direction: column; gap: 6px; }
 .quick a { font-size: 14px; text-decoration: none; border: 1px solid var(--line-strong); padding: 6px 10px; }
 .quick a:hover { background: var(--ink); color: var(--paper); }
@@ -76,7 +78,7 @@
 /* 카드 */
 .card { border: 1px solid var(--line); padding: 18px 20px; }
 .card h3 { font-size: 19px; margin: 0 0 6px; }
-.card .step-no { display: inline-block; font-size: 12px; font-weight: 800; background: var(--c); padding: 2px 8px; margin-bottom: 6px; }
+.card .step-no { display: inline-block; font-size: 12px; font-weight: 800; background: var(--ink); color: var(--paper); padding: 2px 8px; margin-bottom: 6px; }
 .goal { margin: 0 0 12px; color: var(--ink-2); line-height: 1.6; }
 .todo { margin: 0 0 12px; padding: 8px 12px; background: var(--tint); font-size: 14px; line-height: 1.6; }
 .block { margin-top: 14px; }
@@ -88,7 +90,7 @@
 .warn b { display: block; }
 
 /* 프롬프트 상자 */
-.prompt { border: 1px solid var(--line-strong); margin-bottom: 10px; }
+.prompt { border: 1px solid var(--line-strong); margin-bottom: 10px; background: var(--paper); }
 .prompt-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 14px; font-weight: 600; }
 .prompt pre { margin: 0; padding: 12px; font-family: var(--font); font-size: 15px; line-height: 1.65; white-space: pre-wrap; }
 .prompt.long pre { max-height: 320px; overflow: auto; font-size: 14px; }
@@ -131,11 +133,11 @@
 .big { font-size: 44px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
 .status { margin-top: 12px; padding: 8px 10px; font-weight: 700; border: 2px solid var(--ink); text-align: center; }
-.status.over { background: var(--red); }
+.status.over { background: var(--ink); color: var(--paper); }
 .overflow { margin-top: 16px; }
 .overflow h4, .ask h4 { font-size: 13px; color: var(--ink-2); margin: 0 0 6px; }
 .overflow pre { white-space: pre-wrap; font-family: var(--font); line-height: 1.7; margin: 0; padding: 12px; border: 1px dashed var(--line-strong); }
-.overflow mark { background: var(--red); color: var(--ink); }
+.overflow mark { background: var(--ink); color: var(--paper); }
 .ask { margin-top: 16px; }
 .ask pre { white-space: pre-wrap; font-family: var(--font); line-height: 1.6; margin: 0 0 8px; padding: 12px; background: var(--tint); min-height: 1.6em; }
 @media (max-width: 720px) { .tool-grid { grid-template-columns: 1fr; } }
@@ -145,3 +147,28 @@
   .shell { display: block; }
   .card { break-inside: avoid; }
 }
+
+/* ── 클릭하면 색이 칠해지는 상자 ── */
+.card, .rule-body > div, .flow li { cursor: pointer; }
+.card a, .card button, .card pre { cursor: auto; }
+.card a, .card button { cursor: pointer; }
+.card.is-picked .attach .chip, .card.is-picked .todo, .card.is-picked .swap { background: var(--paper); }
+/* 색이 칠해진 상자 안의 회색 글자는 검정으로(색 바탕 위에서 흐리지 않게) */
+.is-picked .goal, .is-picked h4, .is-picked .num, .is-picked span { color: var(--ink) !important; opacity: 1; }
+.is-picked .step-no { color: var(--paper) !important; }   /* 검정 STEP 꼬리표 글자는 흰색 그대로 */
+
+/* ── 시작 페이지: 실습 자료 내려받기 ── */
+.downloads { margin-top: 28px; }
+.downloads h2 { font-size: 20px; margin: 0 0 10px; }
+.dl-all { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  text-decoration: none; border: 2px solid var(--line-strong); background: var(--ink); color: var(--paper); padding: 16px 20px; }
+.dl-all:hover, .dl-all:focus-visible { background: var(--paper); color: var(--ink); }
+.dl-all strong { font-size: 19px; }
+.dl-all span { font-size: 14px; opacity: 0.85; }
+.dl-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 15px; }
+.dl-table th, .dl-table td { border: 1px solid var(--line-strong); padding: 8px 10px; text-align: left; vertical-align: top; line-height: 1.55; }
+.dl-table th { background: var(--tint); font-size: 13px; }
+.dl-table td:first-child { white-space: nowrap; font-weight: 700; }
+.dl-table ul { margin: 0; padding-left: 18px; }
+.dl-note { margin: 8px 0 0; font-size: 13px; color: var(--ink-2); line-height: 1.6; }
+@media (max-width: 760px) { .dl-table td:first-child { white-space: normal; } }

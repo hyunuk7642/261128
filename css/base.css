@@ -1,15 +1,15 @@
 /*
  * base.css — 모든 페이지가 함께 쓰는 기본 스타일
- * 원칙: 흰 바탕, 얇은 선, 장식 없이 단순하게.
- * 색은 네 가지만 씁니다. 색은 '칠한 칸'(마우스 올림, 지금 보는 목차, 파일 칸 표시, STEP 꼬리표)에만 쓰고,
- * 테두리·띠·카드 위나 왼쪽의 색 선은 쓰지 않습니다(.claude/skills/site-design/SKILL.md).
- * 색을 칠한 칸 위의 글자는 늘 검정(--ink)으로 둡니다(네 색 모두 검정 글자와 대비가 충분함).
+ * 원칙: 흰 바탕, 검정 네모, 얇은 선. 평소에는 흑백만 씁니다.
+ * 색 네 가지는 상자를 클릭했을 때만 js/pick.js가 그중 하나를 무작위로 골라 칠합니다.
+ * 색 선·색 띠·색 꼬리표는 쓰지 않습니다(.claude/skills/site-design/SKILL.md).
  */
 :root {
-  --red: #f25022;       /* 1 · Copilot 채팅 */
-  --green: #7fba00;     /* 2 · Agent Builder */
-  --blue: #00a4ef;      /* 3 · OneDrive 연결 */
-  --yellow: #ffb900;    /* 4 · 도구·주의 */
+  --red: #f25022;
+  --green: #7fba00;
+  --blue: #00a4ef;
+  --yellow: #ffb900;
+  --pick: var(--yellow);  /* 클릭한 상자의 색 — js/pick.js가 상자마다 바꿉니다 */
 
   --ink: #111;          /* 본문 글자 */
   --ink-2: #555;        /* 보조 글자 */
@@ -17,15 +17,9 @@
   --line: #d9d9d9;      /* 얇은 선 */
   --line-strong: #111;  /* 굵은 선 */
   --paper: #fff;        /* 바탕 */
-  --tint: #f5f5f5;      /* 아주 옅은 회색 칸 */
-  --c: var(--ink);      /* 구역 색 — [data-color]가 바꿉니다 */
+  --tint: #f4f4f4;      /* 아주 옅은 회색 칸 */
   --font: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
 }
-
-[data-color="red"]    { --c: var(--red); }
-[data-color="green"]  { --c: var(--green); }
-[data-color="blue"]   { --c: var(--blue); }
-[data-color="yellow"] { --c: var(--yellow); }
 
 * { box-sizing: border-box; }
 
@@ -55,6 +49,8 @@ code { font-family: inherit; background: var(--tint); padding: 1px 5px; border: 
   flex: none;
 }
 .copy-btn:hover, .copy-btn:focus-visible { background: var(--ink); color: var(--paper); }
-.copy-btn.done { background: var(--c); color: var(--ink); border-color: var(--ink); }
 
-:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+/* 클릭한 상자: 무작위 색으로 칠하고 글자는 검정(네 색 모두 검정 글자와 대비가 충분함) */
+.is-picked, .is-picked:hover, .is-picked:focus-visible { background: var(--pick) !important; color: var(--ink) !important; }
+
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }

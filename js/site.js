@@ -2,7 +2,7 @@
  * site.js — 카드 데이터(data/practice.js 또는 data/agent.js)를 화면에 그립니다.
  * ------------------------------------------------------------------
  * - <body data-source="PRACTICE"> 처럼 어떤 데이터를 쓸지 body에 적어 둡니다.
- * - 같은 part끼리 한 구역으로 묶고, 구역 색(color)을 테두리·목차에 씁니다.
+ * - 같은 part끼리 한 구역으로 묶습니다. 색은 쓰지 않고, 클릭할 때 js/pick.js가 칠합니다.
  * - place: 'aside'인 카드는 오른쪽 칸에 고정합니다.
  * - 프롬프트마다 [복사] 버튼과 "첨부 n/3" 표시가 붙습니다.
  */
@@ -65,7 +65,7 @@
     const prompts = (c.prompts || []).map(promptHTML).join('');
     // warn은 이 저장소의 데이터 파일에서만 오므로 <b> 같은 간단한 태그를 그대로 씁니다.
     return `
-      <article class="card" data-color="${esc(c.color || '')}">
+      <article class="card">
         ${c.step ? `<span class="step-no">${esc(c.step)}</span>` : ''}
         <h3>${esc(c.title)}</h3>
         ${c.goal ? `<p class="goal">${esc(c.goal)}</p>` : ''}
@@ -85,7 +85,7 @@
   const groups = [];
   CARDS.filter(c => c.place !== 'aside').forEach(card => {
     let g = groups.find(x => x.part === card.part);
-    if (!g) { g = { part: card.part, color: card.color, cards: [] }; groups.push(g); }
+    if (!g) { g = { part: card.part, cards: [] }; groups.push(g); }
     g.cards.push(card);
   });
 
@@ -94,9 +94,9 @@
   groups.forEach((g, i) => {
     const id = `part-${i + 1}`;
     const oneCol = g.cards.some(c => c.step || (c.prompts || []).some(isLong));
-    toc.insertAdjacentHTML('beforeend', `<a href="#${id}" data-target="${id}" data-color="${esc(g.color)}">${esc(g.part)}</a>`);
+    toc.insertAdjacentHTML('beforeend', `<a href="#${id}" data-target="${id}">${esc(g.part)}</a>`);
     root.insertAdjacentHTML('beforeend', `
-      <section class="part" id="${id}" data-color="${esc(g.color)}">
+      <section class="part" id="${id}">
         <h2>${esc(g.part)}</h2>
         <div class="cards${oneCol ? ' one' : ''}">${g.cards.map(cardHTML).join('')}</div>
       </section>`);
@@ -144,8 +144,8 @@
     if (!p) return;
     copyText(p.text).then(() => {
       btn.textContent = '복사됨';
-      btn.classList.add('done');
-      setTimeout(() => { btn.textContent = '복사'; btn.classList.remove('done'); }, 1500);
+      if (window.pickColor) window.pickColor(btn, 1500);   // 무작위 색으로 잠깐 칠함
+      setTimeout(() => { btn.textContent = '복사'; }, 1500);
     }, () => {
       btn.textContent = '직접 선택해 복사';
     });

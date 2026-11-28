@@ -95,6 +95,7 @@
     if (!t) return;
     navigator.clipboard.writeText(t).then(() => {
       e.target.textContent = '복사됨';
+      if (window.pickColor) window.pickColor(e.target, 1500);   // 무작위 색으로 잠깐 칠함(js/pick.js)
       setTimeout(() => { e.target.textContent = '복사'; }, 1500);
     });
   });
