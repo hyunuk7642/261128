@@ -1,0 +1,66 @@
+/*
+ * base.css — 모든 페이지가 함께 쓰는 기본 스타일
+ * 원칙: 흰 바탕, 얇은 선, 장식 없이 단순하게.
+ * 색은 네 가지만 씁니다. 구역마다 한 가지 색을 정해 테두리·표시에만 쓰고,
+ * 색을 칠한 칸 위의 글자는 늘 검정(--ink)으로 둡니다(네 색 모두 검정 글자와 대비가 충분함).
+ */
+:root {
+  --red: #f25022;       /* 1 · Copilot 채팅 */
+  --green: #7fba00;     /* 2 · Agent Builder */
+  --blue: #00a4ef;      /* 3 · OneDrive 연결 */
+  --yellow: #ffb900;    /* 4 · 도구·주의 */
+
+  --ink: #111;          /* 본문 글자 */
+  --ink-2: #555;        /* 보조 글자 */
+  --ink-3: #6f6f6f;     /* 흐린 글자 */
+  --line: #d9d9d9;      /* 얇은 선 */
+  --line-strong: #111;  /* 굵은 선 */
+  --paper: #fff;        /* 바탕 */
+  --tint: #f5f5f5;      /* 아주 옅은 회색 칸 */
+  --c: var(--ink);      /* 구역 색 — [data-color]가 바꿉니다 */
+  --font: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+}
+
+[data-color="red"]    { --c: var(--red); }
+[data-color="green"]  { --c: var(--green); }
+[data-color="blue"]   { --c: var(--blue); }
+[data-color="yellow"] { --c: var(--yellow); }
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;          /* 한국어 낱말이 중간에 끊기지 않게 */
+  overflow-wrap: break-word;
+}
+
+a { color: inherit; }
+strong { font-weight: 700; }
+code { font-family: inherit; background: var(--tint); padding: 1px 5px; border: 1px solid var(--line); font-size: 0.92em; }
+
+/* 페이지 맨 위 네 색 띠 */
+.stripe { display: grid; grid-template-columns: repeat(4, 1fr); height: 6px; }
+.stripe i:nth-child(1) { background: var(--red); }
+.stripe i:nth-child(2) { background: var(--green); }
+.stripe i:nth-child(3) { background: var(--blue); }
+.stripe i:nth-child(4) { background: var(--yellow); }
+
+/* 복사 버튼 */
+.copy-btn {
+  font: inherit;
+  font-size: 13px;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 4px 10px;
+  cursor: pointer;
+  flex: none;
+}
+.copy-btn:hover, .copy-btn:focus-visible { background: var(--ink); color: var(--paper); }
+.copy-btn.done { background: var(--c); color: var(--ink); border-color: var(--ink); }
+
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }

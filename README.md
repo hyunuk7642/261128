@@ -1,1 +1,36 @@
-# 261128
+# Copilot으로 학교 업무 가볍게
+
+Microsoft 365 A3 학교 계정의 **Copilot**과 **Agent Builder**, **OneDrive**로 학교 업무를 줄이는 실습 사이트입니다.
+빌드 없이 바로 열리는 정적 사이트입니다.
+
+- `index.html` 시작 페이지
+- `practice.html` Copilot 채팅 실습 (프롬프트 복사 · 실습 자료 내려받기)
+- `agent.html` Agent Builder + OneDrive 단계별 안내와 에이전트 안내(Instructions) 견본
+- `tools/neis-byte.html` 나이스 바이트 계산기
+- `materials/` 실습 자료 (모두 연수용 가상 자료)
+
+## 고칠 곳
+
+| 고치고 싶은 것 | 파일 |
+| --- | --- |
+| 프롬프트 문구 | `data/prompts.js` |
+| Copilot 실습 카드 | `data/practice.js` |
+| Agent Builder 단계·견본 | `data/agent.js` |
+| 색·모양 | `css/base.css` (색 4가지), `css/pages.css` |
+
+색은 네 가지만 씁니다: `#f25022`(Copilot 채팅) · `#7fba00`(Agent Builder) · `#00a4ef`(OneDrive) · `#ffb900`(도구·주의).
+
+## 설계 원칙: 파일은 한 메시지에 3개까지
+
+Copilot은 한 메시지에 파일을 3개까지만 붙일 수 있습니다. 그래서 모든 프롬프트에 `attach`(붙일 파일)를 적고, 화면에 **첨부 n/3**으로 보여 줍니다.
+자료가 많으면 나눠 보내기 · 엑셀 합치기 · 기준표는 에이전트 안내에 글로 넣기 · `/`로 3명씩 불러오기로 해결합니다.
+
+## 출처
+
+- 2026. 11. 27. 성수고 교직원 연수 자료(senGPT 실습) — Copilot에 맞게 다시 짬
+- Notion 「성신여고 Agent Builder 261015」, 「신진과학기술고등학교 연수」
+- Microsoft Learn — Agent Builder 지식 원본, Copilot Chat 에이전트 라이선스
+
+## GitHub Pages로 배포
+
+Settings → Pages → Build and deployment → Source: **Deploy from a branch** → Branch: **main**, 폴더 **/(root)** → Save.
