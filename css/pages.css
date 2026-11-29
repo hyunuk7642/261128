@@ -161,6 +161,7 @@
 .downloads { margin-top: 28px; }
 .downloads h2 { font-size: 20px; margin: 0 0 10px; }
 .dl-all { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  width: 100%; font: inherit; text-align: left; cursor: pointer;
   text-decoration: none; border: 2px solid var(--line-strong); background: var(--ink); color: var(--paper); padding: 16px 20px; }
 .dl-all:hover, .dl-all:focus-visible { background: var(--paper); color: var(--ink); }
 .dl-all strong { font-size: 19px; }

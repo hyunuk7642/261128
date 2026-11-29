@@ -69,11 +69,14 @@ window.PRACTICE = [
     goal: '채점 기준표 1개 + 탐구계획서 2편 = 3개. 다음 2명은 기준표 없이 2편만 올립니다.',
     files: [
       { label: '수행평가 채점 기준(가상).pdf', href: M + 'teacher-rubric.pdf', download: '수행평가 채점 기준(가상).pdf' },
-      { label: '학생 제출물 4명(가상).zip — 압축을 풀고 탐구계획서만 사용', href: M + 'teacher-student-work.zip', download: '학생 제출물 4명(가상).zip' }
+      { label: '탐구계획서_김서연(가상).pdf', href: M + 'work-1-inquiry-plan.pdf', download: '탐구계획서_김서연(가상).pdf' },
+      { label: '탐구계획서_이준혁(가상).pdf', href: M + 'work-2-inquiry-plan.pdf', download: '탐구계획서_이준혁(가상).pdf' },
+      { label: '탐구계획서_박지우(가상).pdf', href: M + 'work-3-inquiry-plan.pdf', download: '탐구계획서_박지우(가상).pdf' },
+      { label: '탐구계획서_최민준(가상).pdf', href: M + 'work-4-inquiry-plan.pdf', download: '탐구계획서_최민준(가상).pdf' }
     ],
     prompts: [
-      { id: 'grade_rubric', attach: ['채점 기준.pdf', '탐구계획서_김서연.docx', '탐구계획서_이준혁.docx'] },
-      { id: 'grade_next', attach: ['탐구계획서_박지우.docx', '탐구계획서_최민준.docx'] }
+      { id: 'grade_rubric', attach: ['채점 기준.pdf', '탐구계획서_김서연.pdf', '탐구계획서_이준혁.pdf'] },
+      { id: 'grade_next', attach: ['탐구계획서_박지우.pdf', '탐구계획서_최민준.pdf'] }
     ],
     checks: ['인용한 문장이 실제 제출물에 있는지 두세 개만 찾아보기', '점수는 제안일 뿐 — 최종 점수는 교사가'],
     swap: '매번 같은 루브릭을 쓴다면 Agent Builder의 「제출물 피드백 비서」에 루브릭을 넣어 두고 학생 파일 3개를 한 번에 봅니다.'
@@ -96,8 +99,11 @@ window.PRACTICE = [
     title: '상담 녹음 → 누가기록',
     goal: '상담 STT(PDF)에서 기록에 남길 사실만 골라 500바이트 누가기록을 받습니다. 한 번에 학생 1명씩.',
     files: [
-      { label: '상담 STT 4명(가상).zip — PDF 4개', href: M + 'teacher-counseling-stt.zip', download: '상담 STT 4명(가상).zip' },
-      { label: '기초조사(가상).xlsx — 행동특성 쓸 때 함께', href: M + 'teacher-basic-survey.xlsx', download: '기초조사(가상).xlsx' },
+      { label: '권나윤 상담 내용(가상).pdf', href: M + 'counsel-1.pdf', download: '권나윤 상담 내용(가상).pdf' },
+      { label: '정하준 상담 내용(가상).pdf', href: M + 'counsel-2.pdf', download: '정하준 상담 내용(가상).pdf' },
+      { label: '최지우 상담 내용(가상).pdf', href: M + 'counsel-3.pdf', download: '최지우 상담 내용(가상).pdf' },
+      { label: '한지민 상담 내용(가상).pdf', href: M + 'counsel-4.pdf', download: '한지민 상담 내용(가상).pdf' },
+      { label: '기초조사(가상).pdf — 행동특성 쓸 때 함께', href: M + 'basic-survey.pdf', download: '기초조사(가상).pdf' },
       { label: '나이스 바이트 계산기', href: 'tools/neis-byte.html' }
     ],
     prompts: [{ id: 'counsel_record', attach: ['권나윤 상담 내용.pdf'] }],
@@ -108,16 +114,16 @@ window.PRACTICE = [
     title: '세특 초안과 바이트',
     goal: '관찰 메모 + 기재요령 = 파일 2개로 초안을 받고, 바이트는 계산기로 재서 숫자로 줄이게 합니다.',
     files: [
-      { label: '생기부 기재요령 요약.md', href: M + 'teacher-record-guidelines.md', download: '생기부 기재요령 요약.md' },
-      { label: '발표 스크립트 STT(가상).xlsx — 관찰 메모 대신', href: M + 'teacher-presentation-stt.xlsx', download: '발표 스크립트 STT(가상).xlsx' },
+      { label: '생기부 기재요령 요약.pdf', href: M + 'record-guidelines.pdf', download: '생기부 기재요령 요약.pdf' },
+      { label: '발표 스크립트 STT(가상).pdf — 관찰 메모 대신', href: M + 'presentation-stt.pdf', download: '발표 스크립트 STT(가상).pdf' },
       { label: '나이스 바이트 계산기', href: 'tools/neis-byte.html' }
     ],
     prompts: [
-      { id: 'record_draft', attach: ['발표 스크립트.xlsx', '기재요령 요약.md'] },
+      { id: 'record_draft', attach: ['발표 스크립트 STT.pdf', '기재요령 요약.pdf'] },
       { id: 'record_count', attach: [] },
       { id: 'record_trim', attach: [] }
     ],
-    checks: ['.md 파일이 안 올라가면 내용을 복사해 붙여 넣거나 .txt로 이름 바꾸기', '메모에 없는 활동이 들어가지 않았는지']
+    checks: ['발표 스크립트에는 학생 4명이 들어 있음 — 프롬프트에 학생 번호를 지정하기', '메모에 없는 활동이 들어가지 않았는지']
   },
 
   /* ───────── 3. 학급·업무 문서 ───────── */
@@ -133,9 +139,9 @@ window.PRACTICE = [
     part: '3. 학급·업무 문서',
     title: '제각각인 학생 명단 정리',
     goal: '가상 명단으로만 정리해 봅니다. 연락처가 든 실제 명단은 올리지 않고 엑셀 수식을 받습니다.',
-    files: [{ label: '학생 명단 정제 전(가상).xlsx', href: M + 'teacher-messy-roster.xlsx', download: '학생 명단 정제 전(가상).xlsx' }],
+    files: [{ label: '학생 명단 정제 전(가상).pdf', href: M + 'messy-roster.pdf', download: '학생 명단 정제 전(가상).pdf' }],
     prompts: [
-      { id: 'roster_clean', attach: ['명단(가상).xlsx'] },
+      { id: 'roster_clean', attach: ['명단 정제 전(가상).pdf'] },
       { id: 'roster_formula', attach: [] }
     ],
     checks: ['받은 수식을 가상 명단에 먼저 넣어 결과 확인', '실제 명단은 내 엑셀에서 수식으로만']
@@ -144,11 +150,19 @@ window.PRACTICE = [
     part: '3. 학급·업무 문서',
     title: '수업 물품 구입 품의 — 품목내역과 수문',
     goal: '상품 화면이 5장이라 3장 + 2장으로 나눕니다. 금액은 코드로 계산하게 합니다.',
-    files: [{ label: '물품 구입 자료.zip — 상품 화면 5장, 품목내역 양식, 수문 예시(PDF)', href: M + 'teacher-purchase-materials.zip', download: '물품 구입 자료.zip' }],
+    files: [
+      { label: '상품 화면 1.pdf', href: M + 'purchase-item-1.pdf', download: '상품 화면 1.pdf' },
+      { label: '상품 화면 2.pdf', href: M + 'purchase-item-2.pdf', download: '상품 화면 2.pdf' },
+      { label: '상품 화면 3.pdf', href: M + 'purchase-item-3.pdf', download: '상품 화면 3.pdf' },
+      { label: '상품 화면 4.pdf', href: M + 'purchase-item-4.pdf', download: '상품 화면 4.pdf' },
+      { label: '상품 화면 5.pdf', href: M + 'purchase-item-5.pdf', download: '상품 화면 5.pdf' },
+      { label: '품목내역 양식.pdf', href: M + 'purchase-form.pdf', download: '품목내역 양식.pdf' },
+      { label: '품의 수문 예시.pdf', href: M + 'purchase-memo-example.pdf', download: '품의 수문 예시.pdf' }
+    ],
     prompts: [
-      { id: 'pumui_items', attach: ['이미지 1.png', '이미지 2.png', '이미지 3.png'] },
-      { id: 'pumui_more', attach: ['이미지 4.png', '이미지 5.png'] },
-      { id: 'pumui_sumun', attach: ['품의 수문_예시.pdf'] }
+      { id: 'pumui_items', attach: ['상품 화면 1.pdf', '상품 화면 2.pdf', '상품 화면 3.pdf'] },
+      { id: 'pumui_more', attach: ['상품 화면 4.pdf', '상품 화면 5.pdf'] },
+      { id: 'pumui_sumun', attach: ['품의 수문 예시.pdf'] }
     ],
     checks: ['한글 금액과 숫자 금액이 맞는지', '수문 예시에는 일부러 틀린 곳이 있음 — AI가 찾아내는지 보기']
   }
